@@ -18,7 +18,7 @@ A 32-bit RISC-V core written in SystemVerilog with a five-stage pipeline, operan
 | MEM | Read or write data memory |
 | WB | Write the result back to the register file |
 
-## Why Pipeline the Core?
+## Why Pipeline?
 
 Think of it like a factory assembly line. Instead of finishing one instruction before starting the next, the core splits the work across five stations: fetch, decode, execute, memory, and writeback. Once the line fills, each station can work on a different instruction at the same time. With no stalls or redirects, the core can complete one instruction per cycle, even though each instruction still moves through all five stages.
 

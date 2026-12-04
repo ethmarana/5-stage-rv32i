@@ -54,4 +54,4 @@ The Vivado run targeted the **original Digilent Zybo** using the 8.000 ns clock 
 | LUTRAM | 64 |
 | Flip-flops | 263 |
 
-Pipelining increased the estimated maximum clock frequency from **139 MHz** on the original single-cycle core to **166 MHz** on the five-stage core, an improvement of approximately **19%**. These are Vivado timing estimates, not measured board clock speeds.
+Pipelining increased the estimated maximum clock frequency from **139 MHz** on the original single-cycle core to **166 MHz** on the five-stage core, an improvement of approximately **19%**.

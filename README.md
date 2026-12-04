@@ -34,15 +34,15 @@ The tradeoff is coordinating the stations when an instruction depends on earlier
 
 The suite includes directed tests for ALU operations, forwarding priority, loads and stores, branches, JAL/JALR, and reset, plus four deterministic mixed-program runs.
 
-### Run the Simulation in QuestaSim
+### Run the Simulation in Vivado XSim
 
-1. Compile `topprocessor.sv` and the RTL modules under `ALU/`, `CU/`, `DM/`, `HU/`, `IG/`, `IM/`, `PC/`, `PREG/`, and `registerfile/` as SystemVerilog. Then compile `pipeline_tb.sv`.
-2. Copy [`IM/program.mem`](IM/program.mem) into the simulator's working directory as `program.mem`. Instruction memory loads it at startup; the testbench then loads its own test programs.
-3. Run `vsim work.pipeline_tb`, then enter `run -all`. A successful run ends with an `ALL PASS` summary. Add `+trace` to the `vsim` command for a cycle trace or `+waves` to write `pipeline_tb.vcd`.
+1. Under **Design Sources**, add `topprocessor.sv` and the RTL modules under `ALU/`, `CU/`, `DM/`, `HU/`, `IG/`, `IM/`, `PC/`, `PREG/`, and `registerfile/`.
+2. Under **Simulation Sources**, add `pipeline_tb.sv` and [`IM/program.mem`](IM/program.mem). Set `pipeline_tb` as the simulation top. The instruction memory looks for `program.mem` in XSim's working directory, so copy the file there if XSim reports it missing. The testbench loads its own programs after initialization.
+3. Select **Run Simulation → Run Behavioral Simulation**. In the Tcl Console, enter `run all` to run the testbench to completion. A successful run ends with an `ALL PASS` summary.
 
 ## FPGA Implementation
 
-The Vivado run targeted the **original Digilent Zybo** using the 8.000 ns clock constraint in [`constraints.xdc`](constraints.xdc).
+The Vivado run targeted the **original Digilent Zybo** using the 8.000 ns clock constraint in [`constraints.xdc`](constraints.xdc). The pipelined core met its **125 MHz** timing constraint.
 
 | Metric | Result |
 | --- | ---: |
@@ -50,9 +50,8 @@ The Vivado run targeted the **original Digilent Zybo** using the 8.000 ns clock 
 | Worst setup slack | +1.963 ns |
 | Worst hold slack | +0.040 ns |
 | Estimated critical path | 6.037 ns |
-| Estimated maximum clock frequency | ~166 MHz |
 | LUTs | 236 |
 | LUTRAM | 64 |
 | Flip-flops | 263 |
 
-The ~166 MHz figure is an estimate from the reported timing, not a separate clock target verified on the board.
+Pipelining increased the estimated maximum clock frequency from **139 MHz** on the original single-cycle core to **166 MHz** on the five-stage core, an improvement of approximately **19%**. These are Vivado timing estimates, not measured board clock speeds.
